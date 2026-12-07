@@ -1,3 +1,13 @@
 # Never commit real secrets
 *.env
 !*.env.example
+
+# Runtime data: keep the folders (via .gitkeep), never their contents
+/data/*
+/media/*
+/consume/*
+/export/*
+!/data/.gitkeep
+!/media/.gitkeep
+!/consume/.gitkeep
+!/export/.gitkeep

@@ -5,7 +5,13 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 QUADLET_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/containers/systemd"
 ENV_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/paperless"
 
-mkdir -p "$QUADLET_DIR" "$ENV_DIR" "$HOME/paperless/consume" "$HOME/paperless/export"
+# The units mount %h/paperless/{data,media,consume,export}: the repo must be at ~/paperless
+if [ "$REPO" != "$HOME/paperless" ]; then
+  echo "Error: clone this repo to $HOME/paperless (it is at $REPO)" >&2
+  exit 1
+fi
+
+mkdir -p "$QUADLET_DIR" "$ENV_DIR"
 
 # Symlink (not copy): a 'git pull' is all you need to get changes
 ln -sfn "$REPO/quadlet" "$QUADLET_DIR/paperless"

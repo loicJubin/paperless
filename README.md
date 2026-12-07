@@ -1,13 +1,20 @@
 # paperless-ngx on rootless Podman (Quadlet)
 
+Clone this repo to `~/paperless` (the units mount its folders from there).
+
 ```
-quadlet/   Quadlet units, symlinked to ~/.config/containers/systemd/paperless
-env/       *.env.example templates (real env files live in ~/.config/paperless, not in git)
-install.sh creates the symlink + env files, then reloads systemd
+quadlet/    Quadlet units, symlinked to ~/.config/containers/systemd/paperless
+env/        *.env.example templates (real env files live in ~/.config/paperless, not in git)
+data/       SQLite database + search index   ┐
+media/      stored documents                 │ contents git-ignored,
+consume/    drop files here to import them   │ folders kept with .gitkeep
+export/     document_exporter output         ┘
+install.sh  creates the symlink + env file, then reloads systemd
 ```
 
 ## First install
-    ./install.sh
+    git clone https://github.com/loicJubin/paperless ~/paperless
+    cd ~/paperless && ./install.sh
     $EDITOR ~/.config/paperless/paperless.env
     loginctl enable-linger "$USER"
     systemctl --user start paperless-pod.service
@@ -16,3 +23,7 @@ install.sh creates the symlink + env files, then reloads systemd
     git pull
     systemctl --user daemon-reload
     systemctl --user restart paperless-pod.service
+
+## Warning
+`data/` and `media/` hold your documents. Never run `git clean -x` in this repo,
+and back up with `document_exporter` (see paperless docs), not by copying a running database.
