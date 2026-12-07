@@ -2,6 +2,9 @@
 Description=Paperless-ngx webserver
 Requires=paperless-broker.container
 After=paperless-broker.container
+# Soft dependency: paperless keeps running even if Ollama fails
+Wants=paperless-ollama.container
+After=paperless-ollama.container
 
 [Container]
 ContainerName=paperless-webserver

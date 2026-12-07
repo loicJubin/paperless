@@ -1,0 +1,20 @@
+[Unit]
+Description=Paperless-ngx local LLM (Ollama)
+
+[Container]
+ContainerName=paperless-ollama
+Image=docker.io/ollama/ollama:latest
+Pod=paperless.pod
+# Models are large and re-downloadable: keep them in a named volume, not in the repo
+Volume=paperless-ollama:/root/.ollama
+# Listens on localhost:11434 inside the pod only (not published to the host)
+AutoUpdate=registry
+# Optional NVIDIA GPU (needs the NVIDIA Container Toolkit + CDI on the host):
+#AddDevice=nvidia.com/gpu=all
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

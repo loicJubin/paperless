@@ -20,6 +20,14 @@ install.sh  creates the symlink + env file, then reloads systemd
     loginctl enable-linger "$USER"
     systemctl --user start paperless-pod.service
 
+## AI (local Ollama)
+The pod includes `paperless-ollama`. Pull the model once after the first start:
+
+    podman exec paperless-ollama ollama pull llama3.1
+
+Then enable the suggestions in `~/.config/paperless/paperless.env` (see `PAPERLESS_AI_*`
+in `env/paperless.env.example`) and restart the pod. Document content stays on this server.
+
 ## Update after changing the units
     git pull
     systemctl --user daemon-reload
