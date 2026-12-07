@@ -7,12 +7,12 @@ After=paperless-broker.container
 ContainerName=paperless-webserver
 Image=ghcr.io/paperless-ngx/paperless-ngx:latest
 Pod=paperless.pod
-# All data lives in the repo folders (repo must be cloned to ~/paperless).
+# All data lives in the repo folders (repo must be cloned to ~/services/paperless).
 # Their contents are git-ignored. :Z = SELinux relabel (Fedora/RHEL)
-Volume=%h/paperless/data:/usr/src/paperless/data:Z
-Volume=%h/paperless/media:/usr/src/paperless/media:Z
-Volume=%h/paperless/consume:/usr/src/paperless/consume:Z
-Volume=%h/paperless/export:/usr/src/paperless/export:Z
+Volume=%h/services/paperless/data:/usr/src/paperless/data:Z
+Volume=%h/services/paperless/media:/usr/src/paperless/media:Z
+Volume=%h/services/paperless/consume:/usr/src/paperless/consume:Z
+Volume=%h/services/paperless/export:/usr/src/paperless/export:Z
 EnvironmentFile=%h/.config/paperless/paperless.env
 # Containers in a pod share the network namespace → broker is on localhost
 Environment=PAPERLESS_REDIS=redis://localhost:6379

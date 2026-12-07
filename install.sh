@@ -5,9 +5,9 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 QUADLET_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/containers/systemd"
 ENV_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/paperless"
 
-# The units mount %h/paperless/{data,media,consume,export}: the repo must be at ~/paperless
-if [ "$REPO" != "$HOME/paperless" ]; then
-  echo "Error: clone this repo to $HOME/paperless (it is at $REPO)" >&2
+# The units mount %h/services/paperless/{data,media,consume,export}: the repo must be at ~/services/paperless
+if [ "$REPO" != "$HOME/services/paperless" ]; then
+  echo "Error: clone this repo to $HOME/services/paperless (it is at $REPO)" >&2
   exit 1
 fi
 
