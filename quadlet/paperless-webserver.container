@@ -1,0 +1,28 @@
+[Unit]
+Description=Paperless-ngx webserver
+Requires=paperless-broker.container
+After=paperless-broker.container
+
+[Container]
+ContainerName=paperless-webserver
+Image=ghcr.io/paperless-ngx/paperless-ngx:latest
+Pod=paperless.pod
+# SQLite database is stored in the data volume (no PAPERLESS_DBHOST = SQLite)
+# Named volumes: Podman creates them on first start
+Volume=paperless-data:/usr/src/paperless/data
+Volume=paperless-media:/usr/src/paperless/media
+# Bind mounts on the host (create them first). :Z = SELinux relabel (Fedora/RHEL)
+Volume=%h/paperless/consume:/usr/src/paperless/consume:Z
+Volume=%h/paperless/export:/usr/src/paperless/export:Z
+EnvironmentFile=%h/.config/paperless/paperless.env
+# Containers in a pod share the network namespace → broker is on localhost
+Environment=PAPERLESS_REDIS=redis://localhost:6379
+AutoUpdate=registry
+
+[Service]
+Restart=always
+# First start pulls a large image
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

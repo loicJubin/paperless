@@ -1,0 +1,16 @@
+[Unit]
+Description=Paperless-ngx pod
+
+[Pod]
+PodName=paperless
+# Web UI → http://<host>:8000
+PublishPort=8000:8000
+# Maps your host user to the same UID inside the pod, so files written to
+# consume/ and export/ belong to you on the host (see USERMAP_UID in paperless.env)
+UserNS=keep-id
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

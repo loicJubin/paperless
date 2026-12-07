@@ -1,0 +1,15 @@
+[Unit]
+Description=Paperless-ngx broker (Valkey / Redis-compatible)
+
+[Container]
+ContainerName=paperless-broker
+Image=docker.io/valkey/valkey:9-alpine
+Pod=paperless.pod
+Volume=paperless-redisdata:/data
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
