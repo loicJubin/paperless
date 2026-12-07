@@ -21,7 +21,7 @@ install.sh  creates the symlink + env file, then reloads systemd
     systemctl --user start paperless-pod.service
 
 ## AI (local Ollama)
-The pod includes `paperless-ollama`. Pull the model once after the first start:
+`paperless-ollama` runs next to the pod (own container, NVIDIA GPU, shared `paperless` network). Pull the model once after the first start:
 
     podman exec paperless-ollama ollama pull llama3.1
 

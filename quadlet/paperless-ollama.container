@@ -4,20 +4,17 @@ Description=Paperless-ngx local LLM (Ollama)
 [Container]
 ContainerName=paperless-ollama
 Image=docker.io/ollama/ollama:latest
-Pod=paperless.pod
-# The pod uses UserNS=keep-id, which runs containers as your UID by default.
-# Ollama needs root inside the container (HOME=/root). Rootless: this "root"
-# is mapped to an unprivileged subuid on the host, not your real root.
-User=0
+# Outside the pod on purpose: the pod's UserNS=keep-id breaks the NVIDIA GPU
+# ("crun: read status from sync socket: File exists"). Paperless reaches it on the
+# shared network as http://paperless-ollama:11434 (not published to the host).
+Network=paperless.network
 # Models are large and re-downloadable: keep them in a named volume, not in the repo
 Volume=paperless-ollama:/root/.ollama
-# Listens on localhost:11434 inside the pod only (not published to the host)
 AutoUpdate=registry
 # NVIDIA GPU via CDI. Host prerequisites: NVIDIA driver + NVIDIA Container Toolkit, then
 #   sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml   (re-run after driver updates)
-# Off by default: with the pod (UserNS=keep-id) this currently fails with
-# "crun: read status from sync socket: File exists". Uncomment once it works.
-#AddDevice=nvidia.com/gpu=all
+# Comment out on a machine without an NVIDIA GPU, or the container will not start.
+AddDevice=nvidia.com/gpu=all
 # Only on SELinux hosts (Fedora/RHEL) if the GPU is not accessible:
 #SecurityLabelDisable=true
 

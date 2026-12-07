@@ -1,0 +1,5 @@
+[Unit]
+Description=Paperless-ngx private network (pod <-> Ollama)
+
+[Network]
+NetworkName=paperless
