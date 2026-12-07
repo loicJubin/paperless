@@ -15,8 +15,9 @@ Volume=paperless-ollama:/root/.ollama
 AutoUpdate=registry
 # NVIDIA GPU via CDI. Host prerequisites: NVIDIA driver + NVIDIA Container Toolkit, then
 #   sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml   (re-run after driver updates)
-# Comment out on a machine without an NVIDIA GPU, or the container will not start.
-AddDevice=nvidia.com/gpu=all
+# Off by default: with the pod (UserNS=keep-id) this currently fails with
+# "crun: read status from sync socket: File exists". Uncomment once it works.
+#AddDevice=nvidia.com/gpu=all
 # Only on SELinux hosts (Fedora/RHEL) if the GPU is not accessible:
 #SecurityLabelDisable=true
 
