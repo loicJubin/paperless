@@ -5,6 +5,10 @@ Description=Paperless-ngx local LLM (Ollama)
 ContainerName=paperless-ollama
 Image=docker.io/ollama/ollama:latest
 Pod=paperless.pod
+# The pod uses UserNS=keep-id, which runs containers as your UID by default.
+# Ollama needs root inside the container (HOME=/root). Rootless: this "root"
+# is mapped to an unprivileged subuid on the host, not your real root.
+User=0
 # Models are large and re-downloadable: keep them in a named volume, not in the repo
 Volume=paperless-ollama:/root/.ollama
 # Listens on localhost:11434 inside the pod only (not published to the host)
